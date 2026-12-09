@@ -10,6 +10,7 @@ import {
   LogIn,
   Trash2,
 } from "lucide-react";
+import { AuthGuard } from "@/components/AuthGuard";
 import { PlanResults } from "@/components/PlanResults";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
@@ -65,6 +66,7 @@ export default function MyPlansPage() {
 
   return (
     <MotionConfig reducedMotion="user">
+      <AuthGuard>
       <div className="min-h-screen flex flex-col">
         <SiteHeader />
 
@@ -200,6 +202,7 @@ export default function MyPlansPage() {
 
         <SiteFooter />
       </div>
+      </AuthGuard>
     </MotionConfig>
   );
 }

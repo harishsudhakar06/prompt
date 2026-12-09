@@ -5,6 +5,7 @@ import { useSearchParams } from "next/navigation";
 import { MotionConfig } from "framer-motion";
 import { AlertCircle, RefreshCw } from "lucide-react";
 import { AgentActivityPanel } from "@/components/AgentActivityPanel";
+import { AuthGuard } from "@/components/AuthGuard";
 import { EventForm, EventFormValues } from "@/components/EventForm";
 import { PlanResults, ResultsSkeleton } from "@/components/PlanResults";
 import { SiteFooter } from "@/components/SiteFooter";
@@ -327,15 +328,17 @@ function PlannerContent() {
 export default function PlannerPage() {
   return (
     <MotionConfig reducedMotion="user">
-      <Suspense
-        fallback={
-          <div className="min-h-screen bg-slate-50 p-8 text-center text-slate-600">
-            Loading planner...
-          </div>
-        }
-      >
-        <PlannerContent />
-      </Suspense>
+      <AuthGuard>
+        <Suspense
+          fallback={
+            <div className="min-h-screen bg-slate-50 p-8 text-center text-slate-600">
+              Loading planner...
+            </div>
+          }
+        >
+          <PlannerContent />
+        </Suspense>
+      </AuthGuard>
     </MotionConfig>
   );
 }

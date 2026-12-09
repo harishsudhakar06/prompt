@@ -13,6 +13,7 @@ import {
   ShieldAlert,
   ShieldCheck,
 } from "lucide-react";
+import { AuthGuard } from "@/components/AuthGuard";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 
@@ -30,6 +31,7 @@ const VALIDATOR_CHECKS = [
 export default function HowItWorksPage() {
   return (
     <MotionConfig reducedMotion="user">
+      <AuthGuard>
       <div className="min-h-screen flex flex-col">
         <SiteHeader />
 
@@ -201,6 +203,7 @@ export default function HowItWorksPage() {
 
         <SiteFooter />
       </div>
+      </AuthGuard>
     </MotionConfig>
   );
 }

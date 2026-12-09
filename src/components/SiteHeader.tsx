@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { LogIn, LogOut, Sparkles } from "lucide-react";
 import {
   AUTH_CHANGE_EVENT,
@@ -31,7 +31,13 @@ export function SiteHeader({
   fallbackReason,
 }: SiteHeaderProps) {
   const pathname = usePathname();
+  const router = useRouter();
   const [session, setSession] = useState<UserSession | null>(null);
+
+  const handleSignOut = () => {
+    signOutUser();
+    router.replace("/login");
+  };
 
   useEffect(() => {
     const sync = () => setSession(loadUserSession());
@@ -119,7 +125,7 @@ export function SiteHeader({
               </span>
               <button
                 type="button"
-                onClick={signOutUser}
+                onClick={handleSignOut}
                 aria-label="Sign out"
                 title="Sign out"
                 className="rounded-md p-1 text-slate-600 transition hover:bg-white hover:text-rose-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600"

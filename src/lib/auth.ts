@@ -76,6 +76,15 @@ export function signInAsGuest(): UserSession {
   });
 }
 
+export function getSafeRedirectPath(nextParam: string | null): string {
+  if (!nextParam) return "/";
+  const trimmed = nextParam.trim();
+  if (!trimmed.startsWith("/") || trimmed.startsWith("//")) {
+    return "/";
+  }
+  return trimmed;
+}
+
 export function signOutUser(): void {
   try {
     if (typeof window !== "undefined") {

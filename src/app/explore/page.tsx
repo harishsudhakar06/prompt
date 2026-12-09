@@ -11,6 +11,7 @@ import {
   Search,
   Sparkles,
 } from "lucide-react";
+import { AuthGuard } from "@/components/AuthGuard";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import {
@@ -144,6 +145,7 @@ export default function ExplorePage() {
 
   return (
     <MotionConfig reducedMotion="user">
+      <AuthGuard>
       <div className="min-h-screen flex flex-col">
         <SiteHeader />
 
@@ -321,6 +323,7 @@ export default function ExplorePage() {
 
         <SiteFooter />
       </div>
+      </AuthGuard>
     </MotionConfig>
   );
 }

@@ -22,6 +22,7 @@ import {
   Sparkles,
   Zap,
 } from "lucide-react";
+import { AuthGuard } from "@/components/AuthGuard";
 import { HowItWorksStrip } from "@/components/HowItWorksStrip";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
@@ -122,6 +123,7 @@ const POPULAR_EVENT_IDEAS = [
 export default function HomePage() {
   return (
     <MotionConfig reducedMotion="user">
+      <AuthGuard>
       <div className="min-h-screen flex flex-col">
         <SiteHeader />
 
@@ -246,6 +248,7 @@ export default function HomePage() {
 
         <SiteFooter />
       </div>
+      </AuthGuard>
     </MotionConfig>
   );
 }
