@@ -7,10 +7,10 @@ import {
   ArrowRight,
   CheckCircle2,
   LogIn,
+  LogOut,
   Mail,
   Sparkles,
   User,
-  UserCheck,
 } from "lucide-react";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
@@ -18,7 +18,6 @@ import {
   UserSession,
   getSafeRedirectPath,
   loadUserSession,
-  signInAsGuest,
   signInWithEmail,
   signOutUser,
   validateLoginInput,
@@ -35,7 +34,8 @@ function LoginContent() {
   const [session, setSession] = useState<UserSession | null>(null);
 
   useEffect(() => {
-    setSession(loadUserSession());
+    const current = loadUserSession();
+    setSession(current && !current.isGuest ? current : null);
   }, []);
 
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
@@ -43,7 +43,7 @@ function LoginContent() {
     setError(null);
     const check = validateLoginInput(name, email);
     if (!check.valid) {
-      setError(check.error ?? "Please enter valid details.");
+      setError(check.error ?? "Please enter valid login details.");
       return;
     }
     const created = signInWithEmail(name, email);
@@ -51,14 +51,7 @@ function LoginContent() {
     router.replace(nextPath);
   };
 
-  const handleGuest = () => {
-    setError(null);
-    const created = signInAsGuest();
-    setSession(created);
-    router.replace(nextPath);
-  };
-
-  const handleSignOut = () => {
+  const handleLogout = () => {
     signOutUser();
     setSession(null);
   };
@@ -69,9 +62,9 @@ function LoginContent() {
 
       <main className="mx-auto flex w-full max-w-6xl flex-1 items-center justify-center px-4 py-12 sm:px-6">
         <motion.section
-          initial={{ opacity: 0, y: 12 }}
+          initial={{ opacity: 0, y: 8 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.35 }}
+          transition={{ duration: 0.18 }}
           aria-labelledby="login-heading"
           className="glass-card w-full max-w-md rounded-3xl p-7 sm:p-8"
         >
@@ -83,11 +76,11 @@ function LoginContent() {
               id="login-heading"
               className="text-2xl font-extrabold text-slate-900"
             >
-              Sign in to Event Manager AI
+              Login to Event Manager AI
             </h1>
             <p className="mt-1.5 text-sm text-slate-600">
-              Sign in with your name and email, or continue as a guest to open
-              the event planner.
+              Please login with your name and email to access the home page and
+              multi-agent event planner.
             </p>
           </div>
 
@@ -99,37 +92,35 @@ function LoginContent() {
                   aria-hidden="true"
                 />
                 <p className="mt-2 text-sm font-bold text-emerald-950">
-                  Signed in as {session.name}
+                  Logged in as {session.name}
                 </p>
                 {session.email && (
                   <p className="text-xs text-emerald-800">{session.email}</p>
                 )}
-                <span className="mt-2 inline-block rounded-full border border-emerald-200 bg-white px-2.5 py-0.5 text-[11px] font-semibold text-emerald-800">
-                  {session.isGuest ? "Guest Mode" : "Personal Account"}
-                </span>
               </div>
 
               <div className="flex flex-col gap-2.5">
                 <button
                   type="button"
                   onClick={() => router.replace(nextPath)}
-                  className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-indigo-600 via-blue-600 to-cyan-500 px-5 py-3 text-sm font-bold text-white shadow-md shadow-indigo-500/25 transition hover:brightness-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-indigo-600 via-blue-600 to-cyan-500 px-5 py-3 text-sm font-bold text-white shadow-md shadow-indigo-500/25 transition duration-150 hover:brightness-105 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600"
                 >
-                  Continue to App
+                  Open Home Page
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </button>
 
                 <button
                   type="button"
-                  onClick={handleSignOut}
-                  className="w-full rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600"
+                  onClick={handleLogout}
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-rose-200 bg-rose-50 px-4 py-2.5 text-sm font-bold text-rose-700 transition duration-150 hover:bg-rose-100 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-500"
                 >
-                  Sign out
+                  <LogOut className="h-4 w-4" aria-hidden="true" />
+                  Logout
                 </button>
               </div>
             </div>
           ) : (
-            <div className="space-y-5">
+            <div className="space-y-4">
               {error && (
                 <div
                   role="alert"
@@ -188,29 +179,12 @@ function LoginContent() {
 
                 <button
                   type="submit"
-                  className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-indigo-600 via-blue-600 to-cyan-500 px-5 py-3 text-sm font-bold text-white shadow-md shadow-indigo-500/25 transition hover:brightness-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600 focus-visible:ring-offset-2"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-indigo-600 via-blue-600 to-cyan-500 px-5 py-3 text-sm font-bold text-white shadow-md shadow-indigo-500/25 transition duration-150 hover:brightness-105 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600 focus-visible:ring-offset-2"
                 >
                   <LogIn className="h-4 w-4" aria-hidden="true" />
-                  Sign in
+                  Login
                 </button>
               </form>
-
-              <div className="relative flex items-center py-1">
-                <div className="flex-grow border-t border-slate-200" />
-                <span className="mx-3 text-xs font-medium text-slate-500">
-                  or
-                </span>
-                <div className="flex-grow border-t border-slate-200" />
-              </div>
-
-              <button
-                type="button"
-                onClick={handleGuest}
-                className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-indigo-200 bg-indigo-50/70 px-5 py-3 text-sm font-bold text-indigo-800 transition hover:bg-indigo-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600"
-              >
-                <UserCheck className="h-4 w-4" aria-hidden="true" />
-                Continue as Guest
-              </button>
             </div>
           )}
         </motion.section>
@@ -227,7 +201,7 @@ export default function LoginPage() {
       <Suspense
         fallback={
           <div className="min-h-screen p-8 text-center text-slate-600">
-            Loading sign in...
+            Loading login...
           </div>
         }
       >

@@ -134,9 +134,9 @@ export default function HomePage() {
             className="mx-auto max-w-6xl px-4 pb-12 pt-12 text-center sm:px-6 sm:pt-16"
           >
             <motion.div
-              initial={{ opacity: 0, y: 14 }}
+              initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.45 }}
+              transition={{ duration: 0.18 }}
               className="mx-auto max-w-3xl space-y-6"
             >
               <div className="inline-flex items-center gap-2 rounded-full border border-indigo-200 bg-white/90 px-4 py-1.5 text-xs font-semibold text-indigo-800 shadow-sm">
@@ -163,7 +163,7 @@ export default function HomePage() {
               <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
                 <Link
                   href="/planner"
-                  className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-indigo-600 via-blue-600 to-cyan-500 px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-indigo-500/25 transition hover:brightness-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600"
+                  className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-indigo-600 via-blue-600 to-cyan-500 px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-indigo-500/25 transition duration-150 hover:brightness-105 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600"
                 >
                   Open Event Planner
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -171,7 +171,7 @@ export default function HomePage() {
 
                 <Link
                   href="/explore"
-                  className="inline-flex items-center gap-2 rounded-xl border border-indigo-200 bg-white px-5 py-3.5 text-sm font-semibold text-slate-800 shadow-sm transition hover:border-indigo-300 hover:bg-indigo-50/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600"
+                  className="inline-flex items-center gap-2 rounded-xl border border-indigo-200 bg-white px-5 py-3.5 text-sm font-semibold text-slate-800 shadow-sm transition duration-150 hover:border-indigo-300 hover:bg-indigo-50/70 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600"
                 >
                   <Compass className="h-4 w-4 text-indigo-600" aria-hidden="true" />
                   Explore Ideas

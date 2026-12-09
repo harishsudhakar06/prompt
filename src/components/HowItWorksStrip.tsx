@@ -60,10 +60,9 @@ export function HowItWorksStrip() {
           return (
             <motion.div
               key={step.name}
-              initial={{ opacity: 0, y: 12 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.35, delay: index * 0.08 }}
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.16, delay: index * 0.04 }}
               className="glass-card glass-card-interactive relative flex flex-col justify-between rounded-2xl p-5"
             >
               <div>

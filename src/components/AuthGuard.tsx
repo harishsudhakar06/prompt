@@ -14,9 +14,8 @@ interface AuthGuardProps {
 }
 
 /**
- * Protects app pages on the client by requiring an active UserSession
- * (created via /login sign-in or Continue as Guest). Unauthenticated visitors
- * are redirected immediately to /login before protected content renders.
+ * Protects app pages by requiring an authenticated UserSession (not guest).
+ * Unauthenticated visitors are redirected immediately to /login.
  */
 export function AuthGuard({ children }: AuthGuardProps) {
   const router = useRouter();
@@ -27,9 +26,10 @@ export function AuthGuard({ children }: AuthGuardProps) {
   useEffect(() => {
     const verify = () => {
       const current = loadUserSession();
-      setSession(current);
+      const isLoggedIn = Boolean(current && !current.isGuest);
+      setSession(isLoggedIn ? current : null);
       setChecked(true);
-      if (!current) {
+      if (!isLoggedIn) {
         const nextUrl =
           pathname && pathname !== "/login"
             ? `/login?next=${encodeURIComponent(pathname)}`
@@ -55,7 +55,7 @@ export function AuthGuard({ children }: AuthGuardProps) {
           aria-hidden="true"
         />
         <p className="text-sm font-semibold text-slate-700">
-          Redirecting to sign in...
+          Redirecting to login...
         </p>
       </div>
     );

@@ -161,10 +161,10 @@ export function PlanResults({
   const [activeTab, setActiveTab] = useState<ResultTab>("schedule");
 
   const perGuest = guests > 0 ? Math.round(totalBudget / guests) : 0;
-  const animatedBudget = useAnimatedCount(totalBudget);
-  const animatedPerGuest = useAnimatedCount(perGuest);
-  const animatedScheduleCount = useAnimatedCount(result.plan.schedule.length);
-  const animatedChecklistCount = useAnimatedCount(result.plan.checklist.length);
+  const animatedBudget = useAnimatedCount(totalBudget, 320);
+  const animatedPerGuest = useAnimatedCount(perGuest, 320);
+  const animatedScheduleCount = useAnimatedCount(result.plan.schedule.length, 320);
+  const animatedChecklistCount = useAnimatedCount(result.plan.checklist.length, 320);
 
   const tabs: Array<{
     id: ResultTab;

@@ -91,7 +91,7 @@ export default function MyPlansPage() {
                   className="inline-flex items-center gap-1.5 rounded-xl border border-indigo-200 bg-white px-4 py-2.5 text-xs font-semibold text-indigo-800 shadow-sm hover:bg-indigo-50 sm:text-sm"
                 >
                   <LogIn className="h-4 w-4" aria-hidden="true" />
-                  Sign in
+                  Login
                 </Link>
               )}
               <Link
