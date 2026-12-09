@@ -130,21 +130,18 @@ export function ResultsSkeleton() {
     >
       <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
         {[1, 2, 3, 4].map((n) => (
-          <div
-            key={n}
-            className="glass-card h-24 rounded-2xl p-5"
-          >
-            <div className="h-3 w-24 rounded bg-purple-300/15" />
-            <div className="mt-4 h-6 w-28 rounded bg-purple-300/20" />
+          <div key={n} className="glass-card h-24 rounded-2xl p-5">
+            <div className="h-3 w-24 rounded bg-slate-200" />
+            <div className="mt-4 h-6 w-28 rounded bg-slate-300" />
           </div>
         ))}
       </div>
       <div className="glass-card h-72 rounded-2xl p-6">
-        <div className="h-4 w-44 rounded bg-purple-300/20" />
+        <div className="h-4 w-44 rounded bg-slate-300" />
         <div className="mt-6 space-y-3">
-          <div className="h-12 w-full rounded-xl bg-purple-300/15" />
-          <div className="h-12 w-full rounded-xl bg-purple-300/15" />
-          <div className="h-12 w-3/4 rounded-xl bg-purple-300/15" />
+          <div className="h-12 w-full rounded-xl bg-slate-200" />
+          <div className="h-12 w-full rounded-xl bg-slate-200" />
+          <div className="h-12 w-3/4 rounded-xl bg-slate-200" />
         </div>
       </div>
     </section>
@@ -207,17 +204,17 @@ export function PlanResults({
           <div className="flex flex-wrap items-center gap-2">
             <h2
               id="results-heading"
-              className="print-text-dark text-xl font-bold text-white"
+              className="text-xl font-bold text-slate-900"
             >
               {eventType} — {location}
             </h2>
             {result.classification && (
-              <span className="rounded-full border border-violet-300/30 bg-violet-500/20 px-2.5 py-0.5 text-xs font-semibold text-purple-100">
+              <span className="rounded-full border border-indigo-200 bg-indigo-50 px-2.5 py-0.5 text-xs font-semibold text-indigo-800">
                 {result.classification.category}
               </span>
             )}
           </div>
-          <p className="mt-1 text-sm text-purple-200">
+          <p className="mt-1 text-sm text-slate-600">
             {eventDate} · {guests.toLocaleString("en-IN")} guests · Completed in{" "}
             {result.revisions} revision round
             {result.revisions === 1 ? "" : "s"}.
@@ -226,13 +223,13 @@ export function PlanResults({
 
         <div className="no-print flex flex-wrap items-center gap-2.5">
           {result.approved ? (
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/40 bg-emerald-500/20 px-3.5 py-1.5 text-xs font-semibold text-emerald-200">
-              <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-3.5 py-1.5 text-xs font-semibold text-emerald-800">
+              <CheckCircle2 className="h-4 w-4 text-emerald-600" aria-hidden="true" />
               Devil&apos;s Advocate Approved
             </span>
           ) : (
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-400/40 bg-amber-500/20 px-3.5 py-1.5 text-xs font-semibold text-amber-200">
-              <AlertTriangle className="h-4 w-4" aria-hidden="true" />
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-200 bg-amber-50 px-3.5 py-1.5 text-xs font-semibold text-amber-800">
+              <AlertTriangle className="h-4 w-4 text-amber-600" aria-hidden="true" />
               Warnings ({result.warnings.length})
             </span>
           )}
@@ -241,10 +238,10 @@ export function PlanResults({
             <button
               type="button"
               onClick={onSavePlan}
-              className={`inline-flex items-center gap-1.5 rounded-xl border px-3.5 py-2 text-xs font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-yellow-300 ${
+              className={`inline-flex items-center gap-1.5 rounded-xl border px-3.5 py-2 text-xs font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600 ${
                 isSaved
-                  ? "border-emerald-400/40 bg-emerald-500/20 text-emerald-200"
-                  : "border-purple-300/25 bg-purple-900/50 text-white hover:border-yellow-300/45"
+                  ? "border-emerald-300 bg-emerald-50 text-emerald-800"
+                  : "border-slate-300 bg-white text-slate-800 hover:border-indigo-300 hover:bg-indigo-50"
               }`}
             >
               <BookmarkCheck className="h-3.5 w-3.5" aria-hidden="true" />
@@ -255,9 +252,9 @@ export function PlanResults({
           <button
             type="button"
             onClick={() => window.print()}
-            className="inline-flex items-center gap-1.5 rounded-xl border border-purple-300/25 bg-purple-900/50 px-3.5 py-2 text-xs font-semibold text-white transition hover:border-yellow-300/45 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-yellow-300"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-xs font-semibold text-slate-800 transition hover:border-indigo-300 hover:bg-indigo-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600"
           >
-            <Download className="h-3.5 w-3.5 text-violet-300" aria-hidden="true" />
+            <Download className="h-3.5 w-3.5 text-indigo-600" aria-hidden="true" />
             Download PDF
           </button>
 
@@ -266,7 +263,7 @@ export function PlanResults({
             onClick={() =>
               downloadScheduleIcs(eventType, eventDate, result.plan.schedule)
             }
-            className="inline-flex items-center gap-1.5 rounded-xl bg-[#FACC15] px-3.5 py-2 text-xs font-bold text-[#14081F] transition hover:bg-[#FDE047] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-yellow-300"
+            className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-indigo-600 to-cyan-500 px-3.5 py-2 text-xs font-bold text-white shadow-sm transition hover:brightness-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600"
           >
             <CalendarPlus className="h-3.5 w-3.5" aria-hidden="true" />
             Add to calendar (.ics)
@@ -277,12 +274,12 @@ export function PlanResults({
       {!result.approved && result.warnings.length > 0 && (
         <div
           role="alert"
-          className="rounded-2xl border border-amber-400/40 bg-amber-500/15 p-4 text-sm text-amber-100"
+          className="rounded-2xl border border-amber-300 bg-amber-50 p-4 text-sm text-amber-950"
         >
           <p className="font-semibold">
             Remaining Devil&apos;s Advocate warnings after max revisions:
           </p>
-          <ul className="mt-1.5 list-disc space-y-1 pl-5 text-amber-200">
+          <ul className="mt-1.5 list-disc space-y-1 pl-5 text-amber-900">
             {result.warnings.map((w, idx) => (
               <li key={idx}>{w}</li>
             ))}
@@ -292,45 +289,42 @@ export function PlanResults({
 
       {/* 4 Animated Stat Cards */}
       <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-        <div className="glass-card rounded-2xl p-5">
-          <div className="flex items-center justify-between text-xs font-semibold text-purple-200">
+        <div className="glass-card glass-card-interactive rounded-2xl p-5">
+          <div className="flex items-center justify-between text-xs font-semibold text-slate-600">
             <span>Total Budget</span>
-            <IndianRupee className="h-4 w-4 text-yellow-300" aria-hidden="true" />
+            <IndianRupee className="h-4 w-4 text-emerald-600" aria-hidden="true" />
           </div>
-          <p className="print-text-dark mt-2 text-2xl font-extrabold text-white">
+          <p className="mt-2 text-2xl font-extrabold text-slate-900">
             ₹{animatedBudget.toLocaleString("en-IN")}
           </p>
         </div>
 
-        <div className="glass-card rounded-2xl p-5">
-          <div className="flex items-center justify-between text-xs font-semibold text-purple-200">
+        <div className="glass-card glass-card-interactive rounded-2xl p-5">
+          <div className="flex items-center justify-between text-xs font-semibold text-slate-600">
             <span>Cost per Guest</span>
-            <Users className="h-4 w-4 text-violet-300" aria-hidden="true" />
+            <Users className="h-4 w-4 text-indigo-600" aria-hidden="true" />
           </div>
-          <p className="print-text-dark mt-2 text-2xl font-extrabold text-white">
+          <p className="mt-2 text-2xl font-extrabold text-slate-900">
             ₹{animatedPerGuest.toLocaleString("en-IN")}
           </p>
         </div>
 
-        <div className="glass-card rounded-2xl p-5">
-          <div className="flex items-center justify-between text-xs font-semibold text-purple-200">
+        <div className="glass-card glass-card-interactive rounded-2xl p-5">
+          <div className="flex items-center justify-between text-xs font-semibold text-slate-600">
             <span>Schedule Blocks</span>
-            <Clock className="h-4 w-4 text-yellow-300" aria-hidden="true" />
+            <Clock className="h-4 w-4 text-sky-600" aria-hidden="true" />
           </div>
-          <p className="print-text-dark mt-2 text-2xl font-extrabold text-white">
+          <p className="mt-2 text-2xl font-extrabold text-slate-900">
             {animatedScheduleCount}
           </p>
         </div>
 
-        <div className="glass-card rounded-2xl p-5">
-          <div className="flex items-center justify-between text-xs font-semibold text-purple-200">
+        <div className="glass-card glass-card-interactive rounded-2xl p-5">
+          <div className="flex items-center justify-between text-xs font-semibold text-slate-600">
             <span>Checklist Tasks</span>
-            <CheckSquare
-              className="h-4 w-4 text-amber-300"
-              aria-hidden="true"
-            />
+            <CheckSquare className="h-4 w-4 text-amber-600" aria-hidden="true" />
           </div>
-          <p className="print-text-dark mt-2 text-2xl font-extrabold text-white">
+          <p className="mt-2 text-2xl font-extrabold text-slate-900">
             {animatedChecklistCount}
           </p>
         </div>
@@ -340,7 +334,7 @@ export function PlanResults({
       <div
         role="tablist"
         aria-label="Event plan sections"
-        className="no-print inline-flex flex-wrap gap-2 rounded-2xl border border-purple-300/15 bg-[#14081F]/70 p-1.5"
+        className="no-print inline-flex flex-wrap gap-2 rounded-2xl border border-indigo-100 bg-white/90 p-1.5 shadow-sm"
       >
         {tabs.map((tab, index) => {
           const Icon = tab.icon;
@@ -356,10 +350,10 @@ export function PlanResults({
               tabIndex={isSelected ? 0 : -1}
               onClick={() => setActiveTab(tab.id)}
               onKeyDown={(e) => handleTabKeyDown(e, index)}
-              className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-yellow-300 ${
+              className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600 ${
                 isSelected
-                  ? "bg-[#FACC15] text-[#14081F] shadow-md font-bold"
-                  : "text-purple-200 hover:bg-purple-500/20 hover:text-white"
+                  ? "bg-indigo-600 text-white shadow-sm"
+                  : "text-slate-700 hover:bg-indigo-50 hover:text-indigo-800"
               }`}
             >
               <Icon className="h-4 w-4" aria-hidden="true" />
@@ -409,7 +403,9 @@ export function PlanResults({
           role="tabpanel"
           aria-labelledby="tab-recommendations"
           className={
-            activeTab === "recommendations" ? "block" : "hidden print-only-block"
+            activeTab === "recommendations"
+              ? "block"
+              : "hidden print-only-block"
           }
         >
           <RecommendationsSection

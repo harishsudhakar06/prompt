@@ -32,47 +32,47 @@ const PIPELINE_NODES: Array<{
     role: "Mastermind",
     icon: Brain,
     subtitle: "Classify & brief",
-    activeBorder: "border-violet-400 bg-violet-500/25",
-    activeGlow: "shadow-lg shadow-violet-500/35",
-    iconColor: "text-violet-300",
+    activeBorder: "border-violet-400 bg-violet-50",
+    activeGlow: "shadow-md shadow-violet-200",
+    iconColor: "text-violet-600",
   },
   {
     role: "Workhorse",
     icon: Hammer,
     subtitle: "4 parallel tasks",
-    activeBorder: "border-yellow-300 bg-yellow-400/20",
-    activeGlow: "shadow-lg shadow-yellow-400/30",
-    iconColor: "text-yellow-300",
+    activeBorder: "border-sky-400 bg-sky-50",
+    activeGlow: "shadow-md shadow-sky-200",
+    iconColor: "text-sky-600",
   },
   {
     role: "Devil's Advocate",
     icon: ShieldAlert,
     subtitle: "Audit & critique",
-    activeBorder: "border-amber-400 bg-amber-500/25",
-    activeGlow: "shadow-lg shadow-amber-500/35",
-    iconColor: "text-amber-300",
+    activeBorder: "border-amber-400 bg-amber-50",
+    activeGlow: "shadow-md shadow-amber-200",
+    iconColor: "text-amber-600",
   },
 ];
 
 const AGENT_BADGE_CLASSES: Record<AgentRole, string> = {
-  Mastermind: "border-violet-400/40 bg-violet-500/25 text-violet-100",
-  Workhorse: "border-yellow-300/45 bg-yellow-400/20 text-yellow-200",
-  "Devil's Advocate": "border-amber-400/45 bg-amber-500/20 text-amber-200",
-  Orchestrator: "border-purple-300/30 bg-purple-500/20 text-purple-100",
+  Mastermind: "border-violet-200 bg-violet-50 text-violet-900",
+  Workhorse: "border-sky-200 bg-sky-50 text-sky-900",
+  "Devil's Advocate": "border-amber-200 bg-amber-50 text-amber-900",
+  Orchestrator: "border-indigo-200 bg-indigo-50 text-indigo-900",
 };
 
 function AgentIcon({ agent }: { agent: AgentRole }) {
   switch (agent) {
     case "Mastermind":
-      return <Brain className="h-4 w-4 text-violet-300" aria-hidden="true" />;
+      return <Brain className="h-4 w-4 text-violet-600" aria-hidden="true" />;
     case "Workhorse":
-      return <Hammer className="h-4 w-4 text-yellow-300" aria-hidden="true" />;
+      return <Hammer className="h-4 w-4 text-sky-600" aria-hidden="true" />;
     case "Devil's Advocate":
       return (
-        <ShieldAlert className="h-4 w-4 text-amber-300" aria-hidden="true" />
+        <ShieldAlert className="h-4 w-4 text-amber-600" aria-hidden="true" />
       );
     default:
-      return <Activity className="h-4 w-4 text-purple-200" aria-hidden="true" />;
+      return <Activity className="h-4 w-4 text-indigo-600" aria-hidden="true" />;
   }
 }
 
@@ -95,23 +95,23 @@ export function AgentActivityPanel({
     >
       <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2">
-          <Activity className="h-5 w-5 text-yellow-300" aria-hidden="true" />
+          <Activity className="h-5 w-5 text-indigo-600" aria-hidden="true" />
           <h2
             id="agent-activity-heading"
-            className="text-lg font-bold text-white"
+            className="text-lg font-bold text-slate-900"
           >
             Live Agent Pipeline
           </h2>
         </div>
 
         <div className="flex items-center gap-2">
-          <span className="rounded-full border border-purple-300/20 bg-purple-900/50 px-3 py-1 text-xs font-semibold text-purple-100">
+          <span className="rounded-full border border-slate-200 bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-700">
             Revision {maxRound} of 3
           </span>
           {isLoading && (
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-yellow-300/40 bg-yellow-400/15 px-3 py-1 text-xs font-semibold text-yellow-200">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-indigo-200 bg-indigo-50 px-3 py-1 text-xs font-semibold text-indigo-800">
               <span
-                className="h-2 w-2 animate-pulse rounded-full bg-yellow-300"
+                className="h-2 w-2 animate-pulse rounded-full bg-indigo-600"
                 aria-hidden="true"
               />
               Live stream
@@ -122,8 +122,8 @@ export function AgentActivityPanel({
 
       {/* Horizontal 3-node animated pipeline */}
       <div
-        className={`mb-5 rounded-xl border border-purple-300/15 bg-[#14081F]/65 p-4 transition-opacity ${
-          isEmpty ? "opacity-60" : "opacity-100"
+        className={`mb-5 rounded-xl border border-indigo-100 bg-slate-50/80 p-4 transition-opacity ${
+          isEmpty ? "opacity-75" : "opacity-100"
         }`}
       >
         <div className="grid grid-cols-1 items-center gap-3 sm:grid-cols-[1fr_auto_1fr_auto_1fr]">
@@ -149,8 +149,8 @@ export function AgentActivityPanel({
                     isActive
                       ? `${node.activeBorder} ${node.activeGlow}`
                       : hasCompleted
-                        ? "border-purple-300/25 bg-purple-900/40"
-                        : "border-purple-300/10 bg-purple-950/35"
+                        ? "border-indigo-200 bg-white shadow-sm"
+                        : "border-slate-200 bg-white/70"
                   }`}
                 >
                   <Icon
@@ -158,10 +158,10 @@ export function AgentActivityPanel({
                     aria-hidden="true"
                   />
                   <div className="min-w-0">
-                    <p className="truncate text-xs font-bold text-white">
+                    <p className="truncate text-xs font-bold text-slate-900">
                       {node.role}
                     </p>
-                    <p className="truncate text-[11px] text-purple-200">
+                    <p className="truncate text-[11px] text-slate-600">
                       {node.subtitle}
                     </p>
                   </div>
@@ -169,7 +169,7 @@ export function AgentActivityPanel({
 
                 {index < PIPELINE_NODES.length - 1 && (
                   <div
-                    className="hidden sm:flex items-center justify-center text-purple-300"
+                    className="hidden sm:flex items-center justify-center text-indigo-400"
                     aria-hidden="true"
                   >
                     <ArrowRight className="h-4 w-4" />
@@ -184,12 +184,12 @@ export function AgentActivityPanel({
           <div
             className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-[11px] font-medium transition ${
               hasRevisions
-                ? "border-amber-400/45 bg-amber-500/15 text-amber-200"
-                : "border-purple-300/15 bg-purple-950/40 text-purple-200"
+                ? "border-amber-300 bg-amber-50 text-amber-900"
+                : "border-slate-200 bg-white text-slate-600"
             }`}
           >
             <RotateCcw
-              className={`h-3 w-3 ${hasRevisions ? "animate-spin" : ""}`}
+              className={`h-3 w-3 ${hasRevisions ? "animate-spin text-amber-600" : ""}`}
               style={{ animationDuration: "4s" }}
               aria-hidden="true"
             />
@@ -207,18 +207,18 @@ export function AgentActivityPanel({
         className="custom-scrollbar flex-1 space-y-3 overflow-y-auto pr-1 max-h-[430px]"
       >
         {isEmpty ? (
-          <div className="rounded-xl border border-dashed border-purple-300/25 bg-purple-950/30 p-5 text-center">
-            <p className="text-sm font-medium text-purple-100">
+          <div className="rounded-xl border border-dashed border-indigo-200 bg-indigo-50/40 p-5 text-center">
+            <p className="text-sm font-semibold text-slate-800">
               Pipeline Preview Ready
             </p>
-            <p className="mt-1 text-xs text-purple-200">
+            <p className="mt-1 text-xs text-slate-600">
               Enter any event type &amp; location, or click{" "}
-              <span className="font-semibold text-yellow-300">Try example</span>{" "}
+              <span className="font-semibold text-indigo-700">Try example</span>{" "}
               to stream live collaboration.
             </p>
           </div>
         ) : (
-          <ol className="relative space-y-3 border-l border-purple-300/20 pl-4">
+          <ol className="relative space-y-3 border-l-2 border-indigo-100 pl-4">
             <AnimatePresence initial={false}>
               {trace.map((item) => {
                 const isRejected = item.status === "rejected";
@@ -228,12 +228,12 @@ export function AgentActivityPanel({
 
                 const cardStyle =
                   isRejected || isError
-                    ? "border-rose-400/45 bg-rose-500/15"
+                    ? "border-rose-300 bg-rose-50"
                     : isApproved
-                      ? "border-emerald-400/45 bg-emerald-500/15"
+                      ? "border-emerald-300 bg-emerald-50"
                       : isRetry
-                        ? "border-amber-400/45 bg-amber-500/15"
-                        : "border-purple-300/15 bg-purple-950/40";
+                        ? "border-amber-300 bg-amber-50"
+                        : "border-slate-200 bg-white";
 
                 return (
                   <motion.li
@@ -241,7 +241,7 @@ export function AgentActivityPanel({
                     initial={{ opacity: 0, x: -10 }}
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ duration: 0.25 }}
-                    className={`relative rounded-xl border p-3.5 text-sm ${cardStyle}`}
+                    className={`relative rounded-xl border p-3.5 text-sm shadow-sm ${cardStyle}`}
                   >
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <div className="flex flex-wrap items-center gap-2">
@@ -252,12 +252,12 @@ export function AgentActivityPanel({
                           {item.agent}
                         </span>
                         {item.task && item.task !== "all" && (
-                          <span className="rounded border border-purple-300/20 bg-purple-900/50 px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-purple-100">
+                          <span className="rounded border border-slate-200 bg-slate-100 px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-slate-700">
                             {item.task}
                           </span>
                         )}
                         {item.round > 0 && (
-                          <span className="text-xs font-medium text-purple-200">
+                          <span className="text-xs font-medium text-slate-600">
                             Round {item.round}
                           </span>
                         )}
@@ -293,7 +293,7 @@ export function AgentActivityPanel({
                         )}
                         <time
                           dateTime={item.timestamp}
-                          className="text-xs text-purple-300"
+                          className="text-xs text-slate-500"
                         >
                           {new Date(item.timestamp).toLocaleTimeString([], {
                             hour: "2-digit",
@@ -307,23 +307,23 @@ export function AgentActivityPanel({
                     <p
                       className={`mt-2 font-medium ${
                         isRejected || isError
-                          ? "text-rose-100"
+                          ? "text-rose-950"
                           : isApproved
-                            ? "text-emerald-100"
-                            : "text-white"
+                            ? "text-emerald-950"
+                            : "text-slate-900"
                       }`}
                     >
                       {item.message}
                     </p>
 
                     {item.details && (
-                      <p className="mt-1 text-xs text-purple-200">
+                      <p className="mt-1 text-xs text-slate-600">
                         {item.details}
                       </p>
                     )}
 
                     {item.issues && item.issues.length > 0 && (
-                      <ul className="mt-2 list-disc space-y-1 pl-5 text-xs font-medium text-rose-200">
+                      <ul className="mt-2 list-disc space-y-1 pl-5 text-xs font-medium text-rose-900">
                         {item.issues.map((issue, idx) => (
                           <li key={idx}>{issue}</li>
                         ))}

@@ -87,7 +87,6 @@ function PlannerContent() {
     setGlobalError(null);
     setIsSaved(false);
 
-    // If location is left blank, pass "Your City" so the planner stays generic and recommends venue TYPES
     const effectiveLocation = values.location.trim() || "Your City";
 
     const payload = {
@@ -251,10 +250,10 @@ function PlannerContent() {
 
       <main className="mx-auto w-full max-w-6xl flex-1 space-y-8 px-4 py-8 sm:px-6">
         <div className="no-print">
-          <h1 className="text-2xl font-extrabold text-white sm:text-3xl">
+          <h1 className="text-2xl font-extrabold text-slate-900 sm:text-3xl">
             Multi-Agent Event Planner
           </h1>
-          <p className="mt-1 text-sm text-purple-200">
+          <p className="mt-1 text-sm text-slate-600">
             Plan any event anywhere in the world. Watch Mastermind, Workhorse,
             and Devil&apos;s Advocate build and verify your plan live.
           </p>
@@ -263,11 +262,11 @@ function PlannerContent() {
         {globalError && (
           <div
             role="alert"
-            className="glass-card flex flex-wrap items-center justify-between gap-3 rounded-2xl border-rose-400/45 bg-rose-500/15 px-4 py-3 text-sm font-medium text-rose-100"
+            className="glass-card flex flex-wrap items-center justify-between gap-3 rounded-2xl border-rose-300 bg-rose-50 px-4 py-3 text-sm font-medium text-rose-900"
           >
             <div className="flex items-center gap-2">
               <AlertCircle
-                className="h-4 w-4 shrink-0 text-rose-300"
+                className="h-4 w-4 shrink-0 text-rose-600"
                 aria-hidden="true"
               />
               <span>{globalError}</span>
@@ -276,7 +275,7 @@ function PlannerContent() {
               type="button"
               onClick={executePlanRequest}
               disabled={isLoading}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-rose-300/40 bg-rose-500/20 px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-rose-500/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-yellow-300 disabled:opacity-60"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-rose-300 bg-white px-3 py-1.5 text-xs font-semibold text-rose-800 transition hover:bg-rose-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600 disabled:opacity-60"
             >
               <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
               Retry
@@ -330,7 +329,7 @@ export default function PlannerPage() {
     <MotionConfig reducedMotion="user">
       <Suspense
         fallback={
-          <div className="min-h-screen bg-[#14081F] p-8 text-center text-purple-200">
+          <div className="min-h-screen bg-slate-50 p-8 text-center text-slate-600">
             Loading planner...
           </div>
         }

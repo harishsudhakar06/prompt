@@ -3,7 +3,14 @@
 import React, { useMemo, useState } from "react";
 import Link from "next/link";
 import { MotionConfig } from "framer-motion";
-import { Compass, ExternalLink, Info, MapPin, Search, Sparkles } from "lucide-react";
+import {
+  Compass,
+  ExternalLink,
+  Info,
+  MapPin,
+  Search,
+  Sparkles,
+} from "lucide-react";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import {
@@ -67,7 +74,8 @@ const GENERIC_WORLDWIDE_IDEAS: Array<{
   },
   {
     category: "Catering",
-    buildName: (city) => `Full-Service Event Catering & Live Counters in ${city}`,
+    buildName: (city) =>
+      `Full-Service Event Catering & Live Counters in ${city}`,
     type: "Custom Multi-Cuisine Event Catering",
     description:
       "Tailored menus covering vegetarian, vegan, and regional specialties for seated or buffet dining.",
@@ -101,7 +109,6 @@ export default function ExplorePage() {
   const activeCity = cityQuery.trim() || "Your City";
 
   const cards: ExploreCard[] = useMemo(() => {
-    // Silently use built-in curated seed data when location matches a covered Indian city
     const matchedSeedCity = detectTamilNaduCity(activeCity);
 
     if (matchedSeedCity) {
@@ -143,14 +150,14 @@ export default function ExplorePage() {
         <main className="mx-auto w-full max-w-6xl flex-1 space-y-8 px-4 py-8 sm:px-6">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
-              <div className="inline-flex items-center gap-1.5 rounded-full border border-purple-300/30 bg-purple-500/20 px-3 py-1 text-xs font-semibold text-purple-100">
-                <Compass className="h-3.5 w-3.5 text-yellow-300" aria-hidden="true" />
+              <div className="inline-flex items-center gap-1.5 rounded-full border border-indigo-200 bg-white px-3 py-1 text-xs font-semibold text-indigo-800 shadow-sm">
+                <Compass className="h-3.5 w-3.5 text-indigo-600" aria-hidden="true" />
                 Worldwide Venue &amp; Vendor Explorer
               </div>
-              <h1 className="mt-2 text-2xl font-extrabold text-white sm:text-3xl">
+              <h1 className="mt-2 text-2xl font-extrabold text-slate-900 sm:text-3xl">
                 Explore Ideas for Any City
               </h1>
-              <p className="mt-1 text-sm text-purple-200">
+              <p className="mt-1 text-sm text-slate-600">
                 Search any city worldwide, filter by event category, and jump
                 straight into the 3-agent planner with local-aware
                 recommendations.
@@ -159,14 +166,13 @@ export default function ExplorePage() {
 
             <Link
               href={`/planner?location=${encodeURIComponent(activeCity)}`}
-              className="inline-flex items-center gap-2 rounded-xl bg-[#FACC15] px-4 py-2.5 text-xs font-extrabold text-[#14081F] shadow-md transition hover:bg-[#FDE047] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-yellow-300 sm:text-sm"
+              className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-indigo-600 via-blue-600 to-cyan-500 px-4 py-2.5 text-xs font-bold text-white shadow-md shadow-indigo-500/20 transition hover:brightness-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600 sm:text-sm"
             >
               <Sparkles className="h-4 w-4" aria-hidden="true" />
               Generate ideas for my city
             </Link>
           </div>
 
-          {/* Global City Search + Example Chips + Category Filters */}
           <section
             aria-label="City search and category filters"
             className="glass-card space-y-4 rounded-2xl p-5"
@@ -174,13 +180,13 @@ export default function ExplorePage() {
             <div>
               <label
                 htmlFor="explore-city-search"
-                className="mb-2 block text-xs font-bold uppercase tracking-wider text-purple-200"
+                className="mb-2 block text-xs font-bold uppercase tracking-wider text-slate-600"
               >
                 City or Location
               </label>
               <div className="relative max-w-xl">
                 <Search
-                  className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-purple-300"
+                  className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400"
                   aria-hidden="true"
                 />
                 <input
@@ -189,7 +195,7 @@ export default function ExplorePage() {
                   placeholder="Type any city (e.g. Paris, Tokyo, Mumbai, Austin...)"
                   value={cityQuery}
                   onChange={(e) => setCityQuery(e.target.value)}
-                  className="w-full rounded-xl border border-purple-300/25 bg-[#14081F]/80 py-2.5 pl-10 pr-4 text-sm text-white placeholder:text-purple-300/50 focus-visible:border-yellow-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-yellow-300"
+                  className="w-full rounded-xl border border-slate-300 bg-white py-2.5 pl-10 pr-4 text-sm text-slate-900 placeholder:text-slate-400 focus-visible:border-indigo-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600"
                 />
               </div>
 
@@ -202,10 +208,10 @@ export default function ExplorePage() {
                       key={city}
                       type="button"
                       onClick={() => setCityQuery(city)}
-                      className={`rounded-xl border px-3 py-1.5 text-xs font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-yellow-300 ${
+                      className={`rounded-xl border px-3 py-1.5 text-xs font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600 ${
                         active
-                          ? "border-yellow-300 bg-[#FACC15] text-[#14081F] font-bold"
-                          : "border-purple-300/20 bg-purple-950/50 text-purple-100 hover:border-purple-300/45"
+                          ? "border-indigo-600 bg-indigo-600 text-white shadow-sm"
+                          : "border-slate-200 bg-white text-slate-700 hover:border-indigo-300 hover:bg-indigo-50"
                       }`}
                     >
                       {city}
@@ -216,7 +222,7 @@ export default function ExplorePage() {
             </div>
 
             <div>
-              <span className="mb-2 block text-xs font-bold uppercase tracking-wider text-purple-200">
+              <span className="mb-2 block text-xs font-bold uppercase tracking-wider text-slate-600">
                 Category
               </span>
               <div className="flex flex-wrap gap-2">
@@ -227,10 +233,10 @@ export default function ExplorePage() {
                       key={cat}
                       type="button"
                       onClick={() => setSelectedCategory(cat)}
-                      className={`rounded-full border px-3 py-1 text-xs font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-yellow-300 ${
+                      className={`rounded-full border px-3 py-1 text-xs font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600 ${
                         active
-                          ? "border-violet-300 bg-violet-600 text-white"
-                          : "border-purple-300/20 bg-purple-950/40 text-purple-200 hover:text-white"
+                          ? "border-sky-600 bg-sky-600 text-white"
+                          : "border-slate-200 bg-slate-50 text-slate-700 hover:bg-sky-50 hover:text-sky-900"
                       }`}
                     >
                       {cat}
@@ -241,14 +247,14 @@ export default function ExplorePage() {
             </div>
           </section>
 
-          <div className="flex items-start gap-2.5 rounded-xl border border-yellow-300/30 bg-yellow-400/10 px-4 py-3 text-xs font-medium text-yellow-100">
+          <div className="flex items-start gap-2.5 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-xs font-medium text-amber-900">
             <Info
-              className="mt-0.5 h-4 w-4 shrink-0 text-yellow-300"
+              className="mt-0.5 h-4 w-4 shrink-0 text-amber-600"
               aria-hidden="true"
             />
             <span>
               Local-aware venue types and suggestions for{" "}
-              <strong className="text-white">{activeCity}</strong>. Verify
+              <strong className="text-slate-900">{activeCity}</strong>. Verify
               availability and prices before booking.
             </span>
           </div>
@@ -259,42 +265,42 @@ export default function ExplorePage() {
               return (
                 <article
                   key={`${item.category}-${item.name}`}
-                  className="glass-card flex flex-col justify-between rounded-2xl p-5 transition hover:border-yellow-300/40"
+                  className="glass-card glass-card-interactive flex flex-col justify-between rounded-2xl p-5"
                 >
                   <div>
                     <div className="flex items-center justify-between gap-2">
-                      <span className="rounded-full border border-violet-300/30 bg-violet-500/25 px-2.5 py-0.5 text-[11px] font-semibold text-purple-100">
+                      <span className="rounded-full border border-indigo-200 bg-indigo-50 px-2.5 py-0.5 text-[11px] font-semibold text-indigo-800">
                         {item.category}
                       </span>
-                      <span className="text-xs font-medium text-yellow-300">
+                      <span className="text-xs font-semibold text-sky-700">
                         {item.area}
                       </span>
                     </div>
 
-                    <h2 className="mt-3 text-base font-bold text-white">
+                    <h2 className="mt-3 text-base font-bold text-slate-900">
                       {item.name}
                     </h2>
-                    <p className="mt-0.5 text-xs font-medium text-purple-200">
+                    <p className="mt-0.5 text-xs font-medium text-indigo-700">
                       {item.type}
                     </p>
-                    <p className="mt-2.5 text-xs leading-relaxed text-purple-100">
+                    <p className="mt-2.5 text-xs leading-relaxed text-slate-600">
                       {item.description}
                     </p>
 
-                    <div className="mt-3 rounded-lg border border-purple-300/15 bg-purple-950/50 px-3 py-2 text-xs">
-                      <span className="text-purple-200">Guidance: </span>
-                      <span className="font-bold text-white">
+                    <div className="mt-3 rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs">
+                      <span className="text-slate-600">Guidance: </span>
+                      <span className="font-bold text-slate-900">
                         {item.typicalRange}
                       </span>
                     </div>
                   </div>
 
-                  <div className="mt-4 flex gap-2 border-t border-purple-300/15 pt-3">
+                  <div className="mt-4 flex gap-2 border-t border-slate-100 pt-3">
                     <a
                       href={mapsUrl}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg bg-[#FACC15] px-3 py-2 text-xs font-bold text-[#14081F] transition hover:bg-[#FDE047] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-yellow-300"
+                      className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg bg-indigo-600 px-3 py-2 text-xs font-semibold text-white transition hover:bg-indigo-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600"
                     >
                       <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
                       Maps
@@ -302,7 +308,7 @@ export default function ExplorePage() {
                     </a>
                     <Link
                       href={`/planner?event=${encodeURIComponent(item.suggestedEvent)}&location=${encodeURIComponent(activeCity)}`}
-                      className="inline-flex items-center justify-center rounded-lg border border-purple-300/25 bg-purple-900/50 px-3 py-2 text-xs font-semibold text-white hover:border-yellow-300/45"
+                      className="inline-flex items-center justify-center rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-semibold text-slate-800 transition hover:border-indigo-300 hover:bg-indigo-50"
                     >
                       Use in Planner
                     </Link>

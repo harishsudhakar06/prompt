@@ -9,9 +9,9 @@ interface ChecklistSectionProps {
 }
 
 const PRIORITY_STYLES: Record<ChecklistItem["priority"], string> = {
-  High: "border-rose-400/40 bg-rose-500/20 text-rose-200",
-  Medium: "border-amber-400/40 bg-amber-500/20 text-amber-200",
-  Low: "border-emerald-400/40 bg-emerald-500/20 text-emerald-200",
+  High: "border-rose-200 bg-rose-50 text-rose-800",
+  Medium: "border-amber-200 bg-amber-50 text-amber-800",
+  Low: "border-emerald-200 bg-emerald-50 text-emerald-800",
 };
 
 export function ChecklistSection({ items }: ChecklistSectionProps) {
@@ -45,15 +45,15 @@ export function ChecklistSection({ items }: ChecklistSectionProps) {
     >
       <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2">
-          <CheckSquare className="h-5 w-5 text-amber-300" aria-hidden="true" />
+          <CheckSquare className="h-5 w-5 text-emerald-600" aria-hidden="true" />
           <h3
             id="checklist-heading"
-            className="print-text-dark text-lg font-bold text-white"
+            className="text-lg font-bold text-slate-900"
           >
             Action Checklist
           </h3>
         </div>
-        <span className="rounded-full border border-purple-300/20 bg-purple-900/50 px-3 py-1 text-xs font-semibold text-purple-100">
+        <span className="rounded-full border border-slate-200 bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-700">
           {completedCount} / {items.length} completed ({pct}%)
         </span>
       </div>
@@ -65,10 +65,10 @@ export function ChecklistSection({ items }: ChecklistSectionProps) {
           aria-valuemin={0}
           aria-valuemax={100}
           aria-label="Checklist completion progress"
-          className="h-2.5 w-full overflow-hidden rounded-full bg-purple-950"
+          className="h-2.5 w-full overflow-hidden rounded-full bg-slate-200"
         >
           <div
-            className="h-full rounded-full bg-gradient-to-r from-violet-500 via-purple-400 to-[#FACC15] transition-all duration-300"
+            className="h-full rounded-full bg-gradient-to-r from-indigo-600 via-blue-500 to-emerald-500 transition-all duration-300"
             style={{ width: `${pct}%` }}
           />
         </div>
@@ -77,12 +77,12 @@ export function ChecklistSection({ items }: ChecklistSectionProps) {
       <div className="space-y-5">
         {groupedByDate.map(([dueDate, dateItems]) => (
           <div key={dueDate} className="space-y-2.5">
-            <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-yellow-300">
+            <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-indigo-700">
               <CalendarDays className="h-3.5 w-3.5" aria-hidden="true" />
               <time dateTime={dueDate}>Due {dueDate}</time>
             </div>
 
-            <ul className="divide-y divide-purple-300/10 overflow-hidden rounded-xl border border-purple-300/15 bg-purple-950/40">
+            <ul className="divide-y divide-slate-200 overflow-hidden rounded-xl border border-slate-200 bg-white">
               {dateItems.map((item) => {
                 const isChecked = Boolean(checkedIds[item.id]);
                 const checkboxId = `checklist-item-${item.id}`;
@@ -91,7 +91,7 @@ export function ChecklistSection({ items }: ChecklistSectionProps) {
                   <li
                     key={item.id}
                     className={`flex flex-wrap items-center justify-between gap-3 p-4 transition ${
-                      isChecked ? "bg-purple-950/20" : "hover:bg-purple-900/30"
+                      isChecked ? "bg-slate-50" : "hover:bg-indigo-50/35"
                     }`}
                   >
                     <div className="flex items-start gap-3">
@@ -100,18 +100,18 @@ export function ChecklistSection({ items }: ChecklistSectionProps) {
                         type="checkbox"
                         checked={isChecked}
                         onChange={() => toggleItem(item.id)}
-                        className="mt-0.5 h-4 w-4 cursor-pointer rounded border-purple-300/40 bg-[#14081F] text-[#FACC15] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-yellow-300"
+                        className="mt-0.5 h-4 w-4 cursor-pointer rounded border-slate-300 text-indigo-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600"
                       />
                       <label
                         htmlFor={checkboxId}
                         className={`cursor-pointer text-sm font-medium ${
                           isChecked
-                            ? "text-purple-300/60 line-through"
-                            : "print-text-dark text-white"
+                            ? "text-slate-400 line-through"
+                            : "text-slate-900"
                         }`}
                       >
                         {item.task}
-                        <span className="mt-0.5 block text-xs font-normal text-purple-300">
+                        <span className="mt-0.5 block text-xs font-normal text-slate-500">
                           Category: {item.category}
                         </span>
                       </label>

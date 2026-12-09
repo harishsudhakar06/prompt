@@ -77,11 +77,11 @@ export function EventForm({
         <div>
           <h2
             id="event-form-heading"
-            className="text-lg font-bold text-white"
+            className="text-lg font-bold text-slate-900"
           >
             Configure Your Event
           </h2>
-          <p className="text-xs text-purple-200">
+          <p className="text-xs text-slate-600">
             Plan any event anywhere in the world. Leave location blank for
             generic venue types.
           </p>
@@ -90,19 +90,18 @@ export function EventForm({
           type="button"
           onClick={onTryExample}
           disabled={isLoading}
-          className="inline-flex items-center gap-1.5 rounded-xl border border-yellow-300/40 bg-yellow-400/15 px-3 py-1.5 text-xs font-semibold text-yellow-200 transition hover:bg-yellow-400/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-yellow-300 disabled:cursor-not-allowed disabled:opacity-50"
+          className="inline-flex items-center gap-1.5 rounded-xl border border-indigo-200 bg-indigo-50 px-3 py-1.5 text-xs font-semibold text-indigo-700 transition hover:bg-indigo-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600 disabled:cursor-not-allowed disabled:opacity-50"
         >
-          <Sparkles className="h-3.5 w-3.5 text-yellow-300" aria-hidden="true" />
+          <Sparkles className="h-3.5 w-3.5 text-indigo-600" aria-hidden="true" />
           Try example
         </button>
       </div>
 
       <form onSubmit={onSubmit} noValidate className="space-y-5">
-        {/* Free-text Event Type + Suggestion Chips */}
         <div>
           <label
             htmlFor="event-type"
-            className="mb-1.5 block text-sm font-medium text-purple-100"
+            className="mb-1.5 block text-sm font-semibold text-slate-800"
           >
             Event Type (type anything or pick a suggestion)
           </label>
@@ -121,13 +120,13 @@ export function EventForm({
             aria-describedby={
               fieldErrors.eventType ? "event-type-error" : undefined
             }
-            className="w-full rounded-xl border border-purple-300/25 bg-[#14081F]/80 px-3.5 py-2.5 text-sm text-white placeholder:text-purple-300/50 focus-visible:border-yellow-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-yellow-300 disabled:opacity-60"
+            className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus-visible:border-indigo-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600 disabled:bg-slate-100"
           />
           {fieldErrors.eventType && (
             <p
               id="event-type-error"
               role="alert"
-              className="mt-1 text-xs font-medium text-rose-300"
+              className="mt-1 text-xs font-medium text-rose-700"
             >
               {fieldErrors.eventType}
             </p>
@@ -146,10 +145,10 @@ export function EventForm({
                   type="button"
                   disabled={isLoading}
                   onClick={() => onChange({ ...values, eventType: chip })}
-                  className={`rounded-full border px-2.5 py-1 text-[11px] font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-yellow-300 ${
+                  className={`rounded-full border px-2.5 py-1 text-[11px] font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600 ${
                     selected
-                      ? "border-yellow-300 bg-[#FACC15] text-[#14081F]"
-                      : "border-purple-300/20 bg-purple-900/40 text-purple-200 hover:border-purple-300/45 hover:text-white"
+                      ? "border-indigo-600 bg-indigo-600 text-white shadow-sm"
+                      : "border-slate-200 bg-slate-50 text-slate-700 hover:border-indigo-300 hover:bg-indigo-50 hover:text-indigo-800"
                   }`}
                 >
                   {chip}
@@ -159,13 +158,12 @@ export function EventForm({
           </div>
         </div>
 
-        {/* Location (empty by default, optional) */}
         <div>
           <label
             htmlFor="event-location"
-            className="mb-1.5 flex items-center gap-1.5 text-sm font-medium text-purple-100"
+            className="mb-1.5 flex items-center gap-1.5 text-sm font-semibold text-slate-800"
           >
-            <MapPin className="h-4 w-4 text-yellow-300" aria-hidden="true" />
+            <MapPin className="h-4 w-4 text-rose-500" aria-hidden="true" />
             Location (optional)
           </label>
           <input
@@ -181,24 +179,23 @@ export function EventForm({
             aria-describedby={
               fieldErrors.location ? "event-location-error" : undefined
             }
-            className="w-full rounded-xl border border-purple-300/25 bg-[#14081F]/80 px-3.5 py-2.5 text-sm text-white placeholder:text-purple-300/50 focus-visible:border-yellow-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-yellow-300 disabled:opacity-60"
+            className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus-visible:border-indigo-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600 disabled:bg-slate-100"
           />
           {fieldErrors.location && (
             <p
               id="event-location-error"
               role="alert"
-              className="mt-1 text-xs font-medium text-rose-300"
+              className="mt-1 text-xs font-medium text-rose-700"
             >
               {fieldErrors.location}
             </p>
           )}
         </div>
 
-        {/* Preferences */}
         <div>
-          <span className="mb-2 flex items-center gap-1.5 text-sm font-medium text-purple-100">
+          <span className="mb-2 flex items-center gap-1.5 text-sm font-semibold text-slate-800">
             <SlidersHorizontal
-              className="h-4 w-4 text-violet-300"
+              className="h-4 w-4 text-sky-600"
               aria-hidden="true"
             />
             Preferences (optional)
@@ -213,10 +210,10 @@ export function EventForm({
                   aria-pressed={active}
                   disabled={isLoading}
                   onClick={() => togglePreference(pref)}
-                  className={`rounded-xl border px-3 py-1.5 text-xs font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-yellow-300 ${
+                  className={`rounded-xl border px-3 py-1.5 text-xs font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600 ${
                     active
-                      ? "border-yellow-300 bg-yellow-400/20 text-yellow-200"
-                      : "border-purple-300/20 bg-purple-950/50 text-purple-200 hover:border-purple-300/45 hover:text-white"
+                      ? "border-sky-500 bg-sky-50 text-sky-900 shadow-sm"
+                      : "border-slate-200 bg-white text-slate-700 hover:border-sky-300 hover:bg-sky-50/50"
                   }`}
                 >
                   {pref}
@@ -226,15 +223,14 @@ export function EventForm({
           </div>
         </div>
 
-        {/* Date & Budget */}
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <div>
             <label
               htmlFor="event-date"
-              className="mb-1.5 flex items-center gap-1.5 text-sm font-medium text-purple-100"
+              className="mb-1.5 flex items-center gap-1.5 text-sm font-semibold text-slate-800"
             >
               <Calendar
-                className="h-4 w-4 text-violet-300"
+                className="h-4 w-4 text-indigo-600"
                 aria-hidden="true"
               />
               Event Date
@@ -252,13 +248,13 @@ export function EventForm({
               aria-describedby={
                 fieldErrors.date ? "event-date-error" : undefined
               }
-              className="w-full rounded-xl border border-purple-300/25 bg-[#14081F]/80 px-3.5 py-2.5 text-sm text-white focus-visible:border-yellow-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-yellow-300 disabled:opacity-60"
+              className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus-visible:border-indigo-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600 disabled:bg-slate-100"
             />
             {fieldErrors.date && (
               <p
                 id="event-date-error"
                 role="alert"
-                className="mt-1 text-xs font-medium text-rose-300"
+                className="mt-1 text-xs font-medium text-rose-700"
               >
                 {fieldErrors.date}
               </p>
@@ -269,15 +265,15 @@ export function EventForm({
             <div className="mb-1.5 flex items-center justify-between gap-2">
               <label
                 htmlFor="event-budget"
-                className="flex items-center gap-1.5 text-sm font-medium text-purple-100"
+                className="flex items-center gap-1.5 text-sm font-semibold text-slate-800"
               >
                 <IndianRupee
-                  className="h-4 w-4 text-yellow-300"
+                  className="h-4 w-4 text-emerald-600"
                   aria-hidden="true"
                 />
                 Budget
               </label>
-              <span className="text-xs font-semibold text-yellow-300">
+              <span className="text-xs font-bold text-indigo-700">
                 {formattedBudget}
               </span>
             </div>
@@ -296,10 +292,10 @@ export function EventForm({
               aria-describedby={
                 fieldErrors.budget ? "event-budget-error" : undefined
               }
-              className="w-full rounded-xl border border-purple-300/25 bg-[#14081F]/80 px-3.5 py-2.5 text-sm text-white focus-visible:border-yellow-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-yellow-300 disabled:opacity-60"
+              className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus-visible:border-indigo-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600 disabled:bg-slate-100"
             />
             {perGuestEstimate && (
-              <p className="mt-1 text-[11px] text-purple-200">
+              <p className="mt-1 text-[11px] font-medium text-slate-500">
                 {perGuestEstimate}
               </p>
             )}
@@ -307,7 +303,7 @@ export function EventForm({
               <p
                 id="event-budget-error"
                 role="alert"
-                className="mt-1 text-xs font-medium text-rose-300"
+                className="mt-1 text-xs font-medium text-rose-700"
               >
                 {fieldErrors.budget}
               </p>
@@ -315,17 +311,16 @@ export function EventForm({
           </div>
         </div>
 
-        {/* Guests */}
         <div>
           <div className="mb-1.5 flex items-center justify-between gap-2">
             <label
               htmlFor="event-guests"
-              className="flex items-center gap-1.5 text-sm font-medium text-purple-100"
+              className="flex items-center gap-1.5 text-sm font-semibold text-slate-800"
             >
-              <Users className="h-4 w-4 text-amber-300" aria-hidden="true" />
+              <Users className="h-4 w-4 text-amber-600" aria-hidden="true" />
               Guests (1–10,000)
             </label>
-            <span className="text-xs font-semibold text-purple-200">
+            <span className="text-xs font-semibold text-slate-600">
               {numericGuests.toLocaleString("en-IN")} guests
             </span>
           </div>
@@ -341,7 +336,7 @@ export function EventForm({
               value={Math.min(2000, numericGuests)}
               onChange={(e) => onChange({ ...values, guests: e.target.value })}
               disabled={isLoading}
-              className="h-2 flex-1 cursor-pointer appearance-none rounded-lg bg-purple-950 accent-[#FACC15] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-yellow-300 disabled:cursor-not-allowed disabled:opacity-60"
+              className="h-2 flex-1 cursor-pointer appearance-none rounded-lg bg-indigo-100 accent-indigo-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600 disabled:cursor-not-allowed disabled:opacity-60"
             />
             <input
               id="event-guests"
@@ -358,14 +353,14 @@ export function EventForm({
               aria-describedby={
                 fieldErrors.guests ? "event-guests-error" : undefined
               }
-              className="w-24 rounded-xl border border-purple-300/25 bg-[#14081F]/80 px-3 py-2 text-right text-sm font-semibold text-white focus-visible:border-yellow-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-yellow-300 disabled:opacity-60"
+              className="w-24 rounded-xl border border-slate-300 bg-white px-3 py-2 text-right text-sm font-semibold text-slate-900 focus-visible:border-indigo-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600 disabled:bg-slate-100"
             />
           </div>
           {fieldErrors.guests && (
             <p
               id="event-guests-error"
               role="alert"
-              className="mt-1 text-xs font-medium text-rose-300"
+              className="mt-1 text-xs font-medium text-rose-700"
             >
               {fieldErrors.guests}
             </p>
@@ -375,7 +370,7 @@ export function EventForm({
         <button
           type="submit"
           disabled={isLoading}
-          className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#FACC15] px-5 py-3.5 text-sm font-extrabold text-[#14081F] shadow-lg shadow-yellow-400/25 transition hover:bg-[#FDE047] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-yellow-300 focus-visible:ring-offset-2 focus-visible:ring-offset-[#14081F] disabled:cursor-not-allowed disabled:opacity-70"
+          className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-indigo-600 via-blue-600 to-cyan-500 px-5 py-3.5 text-sm font-bold text-white shadow-lg shadow-indigo-500/25 transition hover:brightness-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-70"
         >
           {isLoading ? (
             <>

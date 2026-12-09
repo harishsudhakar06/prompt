@@ -40,58 +40,58 @@ export function ScheduleTimeline({ items }: ScheduleTimelineProps) {
     >
       <div className="mb-5 flex items-center justify-between gap-2">
         <div className="flex items-center gap-2">
-          <Clock className="h-5 w-5 text-yellow-300" aria-hidden="true" />
+          <Clock className="h-5 w-5 text-indigo-600" aria-hidden="true" />
           <h3
             id="schedule-heading"
-            className="print-text-dark text-lg font-bold text-white"
+            className="text-lg font-bold text-slate-900"
           >
             Event Day Schedule
           </h3>
         </div>
-        <span className="rounded-full border border-purple-300/20 bg-purple-900/50 px-3 py-1 text-xs font-semibold text-purple-100">
+        <span className="rounded-full border border-indigo-200 bg-indigo-50 px-3 py-1 text-xs font-semibold text-indigo-800">
           {sorted.length} blocks
         </span>
       </div>
 
-      <ol className="relative space-y-5 border-l-2 border-yellow-300/40 pl-6">
+      <ol className="relative space-y-5 border-l-2 border-indigo-200 pl-6">
         {sorted.map((item) => {
           const duration = formatDuration(item.startTime, item.endTime);
 
           return (
             <li key={item.id} className="relative">
               <span
-                className="absolute -left-[31px] top-1.5 flex h-4 w-4 items-center justify-center rounded-full border-2 border-yellow-300 bg-[#14081F]"
+                className="absolute -left-[31px] top-1.5 flex h-4 w-4 items-center justify-center rounded-full border-2 border-indigo-600 bg-white"
                 aria-hidden="true"
               >
-                <span className="h-1.5 w-1.5 rounded-full bg-yellow-300" />
+                <span className="h-1.5 w-1.5 rounded-full bg-indigo-600" />
               </span>
 
-              <div className="rounded-xl border border-purple-300/15 bg-purple-950/45 p-4 transition hover:border-yellow-300/35">
+              <div className="rounded-xl border border-slate-200 bg-slate-50/75 p-4 transition hover:border-indigo-300 hover:bg-white">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="inline-flex items-center rounded-lg border border-yellow-300/35 bg-yellow-400/15 px-2.5 py-1 text-xs font-bold text-yellow-200">
+                    <span className="inline-flex items-center rounded-lg border border-indigo-200 bg-indigo-50 px-2.5 py-1 text-xs font-bold text-indigo-900">
                       {item.startTime} – {item.endTime}
                     </span>
                     {duration && (
-                      <span className="inline-flex items-center gap-1 rounded-lg border border-violet-300/30 bg-violet-500/20 px-2 py-1 text-xs font-semibold text-purple-100">
+                      <span className="inline-flex items-center gap-1 rounded-lg border border-sky-200 bg-sky-50 px-2 py-1 text-xs font-semibold text-sky-900">
                         <Timer className="h-3 w-3" aria-hidden="true" />
                         {duration}
                       </span>
                     )}
                   </div>
-                  <span className="inline-flex items-center gap-1 text-xs font-medium text-purple-200">
+                  <span className="inline-flex items-center gap-1 text-xs font-medium text-slate-600">
                     <UserCheck
-                      className="h-3.5 w-3.5 text-purple-300"
+                      className="h-3.5 w-3.5 text-slate-500"
                       aria-hidden="true"
                     />
                     {item.owner}
                   </span>
                 </div>
 
-                <h4 className="print-text-dark mt-2.5 text-base font-semibold text-white">
+                <h4 className="mt-2.5 text-base font-semibold text-slate-900">
                   {item.title}
                 </h4>
-                <p className="mt-1 text-sm text-purple-200">
+                <p className="mt-1 text-sm text-slate-600">
                   {item.description}
                 </p>
               </div>
