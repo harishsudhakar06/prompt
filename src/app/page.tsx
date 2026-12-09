@@ -1,0 +1,234 @@
+"use client";
+
+import React from "react";
+import Link from "next/link";
+import { MotionConfig, motion } from "framer-motion";
+import {
+  ArrowRight,
+  Baby,
+  Briefcase,
+  Building2,
+  Cake,
+  Compass,
+  Gem,
+  Gift,
+  GraduationCap,
+  Heart,
+  Home,
+  Mic2,
+  Music,
+  PartyPopper,
+  Rocket,
+  Sparkles,
+  Zap,
+} from "lucide-react";
+import { HowItWorksStrip } from "@/components/HowItWorksStrip";
+import { SiteFooter } from "@/components/SiteFooter";
+import { SiteHeader } from "@/components/SiteHeader";
+
+const POPULAR_EVENT_IDEAS = [
+  {
+    name: "Wedding",
+    descriptor: "Ceremony, feast, guests",
+    icon: Heart,
+  },
+  {
+    name: "Birthday Party",
+    descriptor: "Cake, games, celebration",
+    icon: Cake,
+  },
+  {
+    name: "Baby Shower",
+    descriptor: "Gifts, decor, brunch",
+    icon: Baby,
+  },
+  {
+    name: "Engagement",
+    descriptor: "Rings, dinner, portraits",
+    icon: Gem,
+  },
+  {
+    name: "Corporate Offsite",
+    descriptor: "Retreat, workshops, dining",
+    icon: Briefcase,
+  },
+  {
+    name: "Conference",
+    descriptor: "Keynotes, panels, networking",
+    icon: Building2,
+  },
+  {
+    name: "Product Launch",
+    descriptor: "Reveal, demos, press",
+    icon: Rocket,
+  },
+  {
+    name: "Housewarming",
+    descriptor: "Blessings, welcome, meal",
+    icon: Home,
+  },
+  {
+    name: "Anniversary",
+    descriptor: "Tribute, music, dinner",
+    icon: Sparkles,
+  },
+  {
+    name: "College Fest",
+    descriptor: "Contests, stage, sponsors",
+    icon: GraduationCap,
+  },
+  {
+    name: "Festival Celebration",
+    descriptor: "Diwali, Pongal, Christmas",
+    icon: PartyPopper,
+  },
+  {
+    name: "Naming Ceremony",
+    descriptor: "Rituals, blessings, favors",
+    icon: Gift,
+  },
+  {
+    name: "Farewell Party",
+    descriptor: "Speeches, memories, dinner",
+    icon: Mic2,
+  },
+  {
+    name: "Music Concert",
+    descriptor: "Stage, sound, crowd",
+    icon: Music,
+  },
+  {
+    name: "Charity Gala",
+    descriptor: "Auction, dining, donors",
+    icon: Sparkles,
+  },
+] as const;
+
+export default function HomePage() {
+  return (
+    <MotionConfig reducedMotion="user">
+      <div className="min-h-screen flex flex-col">
+        <SiteHeader />
+
+        <main className="flex-1">
+          {/* Hero */}
+          <section
+            aria-labelledby="home-hero-heading"
+            className="mx-auto max-w-6xl px-4 pb-12 pt-12 text-center sm:px-6 sm:pt-16"
+          >
+            <motion.div
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.45 }}
+              className="mx-auto max-w-3xl space-y-6"
+            >
+              <div className="inline-flex items-center gap-2 rounded-full border border-purple-300/30 bg-purple-500/20 px-4 py-1.5 text-xs font-semibold text-purple-100">
+                <Zap className="h-3.5 w-3.5 text-yellow-300" aria-hidden="true" />
+                Global Multi-Agent Event Planner · 3 Collaborating AI Agents
+              </div>
+
+              <h1
+                id="home-hero-heading"
+                className="text-3xl font-extrabold tracking-tight text-white sm:text-5xl sm:leading-tight"
+              >
+                Plan any event in minutes with{" "}
+                <span className="bg-gradient-to-r from-violet-300 via-purple-200 to-[#FACC15] bg-clip-text text-transparent">
+                  3 AI agents that argue until it&apos;s right
+                </span>
+              </h1>
+
+              <p className="mx-auto max-w-2xl text-base text-purple-200 sm:text-lg">
+                Tell us your event, budget and location. Three AI agents build
+                your schedule, budget split, checklist and local recommendations
+                with Google Maps links, anywhere in the world.
+              </p>
+
+              <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
+                <Link
+                  href="/planner"
+                  className="inline-flex items-center gap-2 rounded-xl bg-[#FACC15] px-6 py-3.5 text-sm font-extrabold text-[#14081F] shadow-lg shadow-yellow-400/25 transition hover:bg-[#FDE047] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-yellow-300"
+                >
+                  Open Event Planner
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </Link>
+
+                <Link
+                  href="/explore"
+                  className="inline-flex items-center gap-2 rounded-xl border border-purple-300/30 bg-purple-900/50 px-5 py-3.5 text-sm font-semibold text-white transition hover:border-yellow-300/50 hover:bg-purple-800/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-yellow-300"
+                >
+                  <Compass className="h-4 w-4 text-yellow-300" aria-hidden="true" />
+                  Explore Ideas
+                </Link>
+              </div>
+            </motion.div>
+          </section>
+
+          <HowItWorksStrip />
+
+          {/* Popular Event Ideas */}
+          <section
+            aria-labelledby="popular-ideas-heading"
+            className="mx-auto max-w-6xl px-4 pb-16 sm:px-6"
+          >
+            <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h2
+                  id="popular-ideas-heading"
+                  className="text-2xl font-bold text-white"
+                >
+                  Popular Event Ideas
+                </h2>
+                <p className="text-sm text-purple-200">
+                  Pick any event type to pre-fill the planner for your chosen
+                  location.
+                </p>
+              </div>
+              <Link
+                href="/planner"
+                className="inline-flex items-center gap-1.5 text-sm font-semibold text-yellow-300 hover:text-yellow-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-yellow-300 rounded"
+              >
+                or type a custom event
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+            </div>
+
+            <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5">
+              {POPULAR_EVENT_IDEAS.map((idea) => {
+                const Icon = idea.icon;
+                const href = `/planner?event=${encodeURIComponent(idea.name)}`;
+                return (
+                  <Link
+                    key={idea.name}
+                    href={href}
+                    className="glass-card group flex flex-col justify-between rounded-2xl p-4 transition hover:border-yellow-300/45 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-yellow-300"
+                  >
+                    <div className="flex items-start justify-between gap-2">
+                      <div className="flex h-8 w-8 items-center justify-center rounded-lg border border-purple-300/25 bg-purple-500/20 text-yellow-300 transition group-hover:bg-yellow-400/20">
+                        <Icon className="h-4 w-4" aria-hidden="true" />
+                      </div>
+                      <ArrowRight
+                        className="h-3.5 w-3.5 text-purple-300/70 transition group-hover:translate-x-0.5 group-hover:text-yellow-300"
+                        aria-hidden="true"
+                      />
+                    </div>
+
+                    <div className="mt-3">
+                      <h3 className="text-sm font-bold text-white">
+                        {idea.name}
+                      </h3>
+                      <p className="mt-0.5 text-xs text-purple-200">
+                        {idea.descriptor}
+                      </p>
+                    </div>
+                  </Link>
+                );
+              })}
+            </div>
+          </section>
+        </main>
+
+        <SiteFooter />
+      </div>
+    </MotionConfig>
+  );
+}
